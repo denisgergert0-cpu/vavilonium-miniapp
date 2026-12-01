@@ -1,47 +1,148 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10090d"><title>ВАВИЛОНИУМ — The Imperial Gaming Club</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#10090d">
+<title>ВАВИЛОНИУМ — The Imperial Gaming Club</title>
 <style>
-*{box-sizing:border-box}:root{--bg:#10090d;--gold:#d5b16a;--gold2:#f0d99c;--muted:#a8979d;--line:rgba(213,177,106,.22);--cream:#f4ead7}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a1c2a 0,#170d13 43%,#0d080b 100%);color:var(--cream);font-family:Manrope,Arial,sans-serif;min-height:100vh}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:90px}
-header{height:76px;padding:12px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5b16a20;background:#0f080c88}
-.icon,.avatar{border:1px solid var(--line);background:#21131b;border-radius:12px;width:40px;height:40px;color:var(--gold);font-size:18px}.avatar{border-radius:50%;font-weight:800}
-.brand{display:flex;align-items:center;gap:9px;text-align:center}.crown{font-size:27px;color:var(--gold)}.brandname{font:700 19px "Cormorant Garamond",serif;letter-spacing:2px;color:var(--gold2)}.sub{font-size:7px;letter-spacing:2px;color:#b9a58b}
-main{padding:0 18px}.hero{text-align:center;padding:35px 8px 26px}.eyebrow{font-size:9px;letter-spacing:2.2px;color:var(--gold);font-weight:800}.eyebrow.left{letter-spacing:1.8px}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;font-weight:600}h1{font-size:43px;line-height:.98;margin:14px 0 10px}h1 em,.vip em{color:var(--gold2)}.hero p{font-size:11px;color:var(--muted);letter-spacing:1px}.ornament{color:var(--gold);margin-top:19px}
-.balance{padding:18px 20px 16px;border:1px solid #e0be7780;border-radius:18px;background:linear-gradient(120deg,#4a2230f0,#1e1119 58%,#351d22);box-shadow:0 15px 40px #0007}.top,.bottom{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.5px;color:#c7b59d}.amount{font:700 42px "Cormorant Garamond",serif;color:var(--gold2);margin:7px 0 2px}.amount small{font:12px Manrope;letter-spacing:2px}.bottom{font-size:9px;color:#a9979c}.rank{color:var(--gold);border:1px solid var(--line);padding:5px 9px;border-radius:20px;font-size:8px}
-.section{display:flex;align-items:end;justify-content:space-between;margin:29px 1px 14px}h2{font-size:27px;margin-top:3px}.count{font-size:9px;color:#8f7a81}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game{height:124px;text-align:left;padding:13px 14px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,#2c1722,#171017);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:var(--cream);font:inherit}.game:before{content:"";position:absolute;width:110px;height:110px;border:1px solid #d5b16a26;border-radius:50%;right:-25px;top:-35px;box-shadow:0 0 0 10px #d5b16a08,0 0 0 22px #d5b16a05}.symbol{position:absolute;right:17px;top:12px;font:38px Georgia;color:#d9b66f}.game strong{font:700 22px "Cormorant Garamond",serif}.desc{font-size:9px;color:#b39fa5}.arrow{position:absolute;right:13px;bottom:13px;color:var(--gold)}.wide{grid-column:span 2;height:105px;background:linear-gradient(100deg,#38222b,#1a1017)}
-.bonus,.vip{display:flex;align-items:center;gap:12px;margin-top:18px;padding:15px 13px;border-radius:15px;background:#1d131a;border:1px solid var(--line)}.bonusicon{font-size:28px;color:var(--gold)}.copy{flex:1}.copy h3{font-size:20px;margin:3px 0}.copy p,.vip p{font-size:9px;color:var(--muted);margin:0}.claim{border:1px solid var(--gold);border-radius:8px;padding:10px 11px;background:linear-gradient(135deg,#e1c27d,#a87a39);color:#24140d;font-size:8px;letter-spacing:1px;font-weight:900}
-.vip{justify-content:space-between;min-height:130px;background:linear-gradient(110deg,#301622,#171017)}.vip h3{font-size:27px;line-height:.95;margin:7px 0}.seal{width:75px;height:75px;border:1px solid #d5b16a88;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--gold);font-size:31px}.seal small{font:800 8px Manrope;letter-spacing:2px}
-footer{text-align:center;color:#76666d;font-size:7px;letter-spacing:1.5px;padding:24px 0 5px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:76px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#11090ef5;border-top:1px solid var(--line);z-index:5}.nav{border:0;background:none;color:#8e7c83;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;min-width:60px}.nav span{font-size:20px}.nav.active{color:var(--gold2)}.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;background:#2c1b22;border:1px solid var(--gold);border-radius:10px;padding:11px 16px;color:var(--gold2);font-size:11px;z-index:9;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-</style></head>
-<body><div class="app">
-<header><button class="icon" id="menu">☰</button><div class="brand"><div class="crown">♛</div><div><div class="brandname">ВАВИЛОНИУМ</div><div class="sub">THE IMPERIAL GAMING CLUB</div></div></div><button class="avatar" id="profile">D</button></header>
-<main><section class="hero"><div class="eyebrow">✦ ДОБРО ПОЖАЛОВАТЬ В ИМПЕРИЮ ✦</div><h1>Фортуна благоволит<br><em>достойным</em></h1><p>Ваш вечер. Ваш выбор. Ваша империя.</p><div class="ornament">━━━━━━　♛　━━━━━━</div></section>
-<section class="balance"><div class="top"><span>ВАШ КАПИТАЛ</span><span>● DEMO</span></div><div class="amount"><span id="amount">10 000</span> <small>BC</small></div><div class="bottom"><span>Babylon Coins</span><span class="rank">♜ ГОСТЬ</span></div></section>
-<section class="section"><div><div class="eyebrow left">ИГРОВЫЕ ЗАЛЫ</div><h2>Выберите игру</h2></div><span class="count">07 ИГР</span></section>
-<div class="grid" id="games">
-<button class="game" data-game="Рулетка"><span class="symbol">◉</span><strong>Рулетка</strong><span class="desc">Колесо судьбы</span><span class="arrow">↗</span></button>
-<button class="game" data-game="Слоты"><span class="symbol">✦</span><strong>Слоты</strong><span class="desc">Испытай удачу</span><span class="arrow">↗</span></button>
-<button class="game" data-game="Блэкджек"><span class="symbol">♠</span><strong>Блэкджек</strong><span class="desc">21 — игра разума</span><span class="arrow">↗</span></button>
-<button class="game" data-game="Покер"><span class="symbol">♣</span><strong>Покер</strong><span class="desc">Стратегия и стиль</span><span class="arrow">↗</span></button>
-<button class="game" data-game="Кости"><span class="symbol">⚄</span><strong>Кости</strong><span class="desc">Бросок решает всё</span><span class="arrow">↗</span></button>
-<button class="game" data-game="Баккара"><span class="symbol">♦</span><strong>Баккара</strong><span class="desc">Классика салонов</span><span class="arrow">↗</span></button>
-<button class="game wide" data-game="Колесо фортуны"><span class="symbol">✺</span><strong>Колесо фортуны</strong><span class="desc">Пусть решит случай</span><span class="arrow">↗</span></button></div>
-<section class="bonus" id="bonus"><div class="bonusicon">♛</div><div class="copy"><div class="eyebrow left">ЕЖЕДНЕВНЫЙ РИТУАЛ</div><h3>Ваш бонус ожидает</h3><p>Забирайте 500 BC каждый день.</p></div><button class="claim" id="claim">ЗАБРАТЬ</button></section>
-<section class="vip"><div class="copy"><div class="eyebrow left">ПУТЬ К ВЕЛИЧИЮ</div><h3>Империя помнит<br><em>своих</em></h3><p>Пять ступеней статуса. Один трон.</p></div><div class="seal">♛<small>VIP</small></div></section>
-<footer>ВАВИЛОНИУМ　•　ФОРТУНА БЛАГОВОЛИТ ДОСТОЙНЫМ</footer></main>
-<nav><button class="nav active" data-tab="home"><span>⌂</span>Главная</button><button class="nav" data-tab="games"><span>✧</span>Игры</button><button class="nav" data-tab="bonus"><span>♛</span>Бонус</button><button class="nav" data-tab="profile"><span>◉</span>Профиль</button></nav></div><div class="toast" id="toast"></div>
+:root {
+  --bg:#10090d;
+  --panel:#1b1018;
+  --wine:#56182f;
+  --gold:#d8b56a;
+  --gold-light:#f5dfa5;
+  --muted:#b6a2a8;
+  --line:rgba(216,181,106,.25);
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  color:#f8eee3;
+  background:radial-gradient(ellipse at 50% 0%,#4a1b2e 0%,#21111b 38%,#10090d 78%);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.app{max-width:500px;margin:auto;padding:20px 17px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;font:10px Arial;letter-spacing:2px;color:var(--gold)}
+.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px}
+.hero{text-align:center;padding:35px 0 25px}
+.crest{width:78px;height:78px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:auto auto 17px;font-size:43px;color:var(--gold-light);box-shadow:0 0 35px #d8b56a22}
+h1{font-size:clamp(29px,8vw,40px);font-weight:normal;letter-spacing:4px;color:var(--gold-light);margin:0}
+.subtitle{font:10px Arial;letter-spacing:4px;color:var(--gold);margin-top:11px}
+.motto{font-style:italic;color:#d0b9b9;font-size:14px;margin-top:16px}
+.balance{border:1px solid var(--line);border-radius:19px;padding:22px 18px;text-align:center;background:linear-gradient(145deg,#321725,#180e15);box-shadow:0 15px 40px #0005}
+.eyebrow{font:10px Arial;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.amount{font-size:39px;color:var(--gold-light);margin:10px 0 3px}
+.currency{font:10px Arial;letter-spacing:3px;color:var(--gold)}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.btn{padding:14px 8px;border:1px solid var(--line);border-radius:11px;background:#321c29;color:var(--gold-light);font:12px Arial}
+.btn.primary{background:linear-gradient(120deg,#ad8040,#f0d18a);color:#1b1014;border:0;font-weight:bold}
+.section{margin-top:29px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h2{font-size:20px;font-weight:normal;color:var(--gold-light);margin:0}
+.count{font:10px Arial;color:var(--muted);letter-spacing:1px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.game{min-height:120px;padding:16px 13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#291722,#170e14);transition:.2s}
+.game:active{transform:scale(.97)}
+.symbol{font-size:27px;margin-bottom:12px}
+.game-name{font-size:16px;color:#f5e9dd}
+.game-description{font:10px Arial;color:var(--muted);margin-top:6px}
+.vip{border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,#311724,#170e14);padding:19px;display:flex;justify-content:space-between;align-items:center}
+.vip-name{font-size:21px;color:var(--gold-light);margin-top:7px}
+.vip-icon{font-size:38px;color:var(--gold)}
+.vip-note{font:10px Arial;color:var(--muted);margin-top:8px}
+.bonus-info{font:11px Arial;color:var(--muted);margin-top:12px}
+.notice{text-align:center;color:#a38f96;font:10px/1.6 Arial;margin:26px 8px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:500px;margin:auto;background:#170e14f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+.nav-item{color:var(--muted);font:10px Arial;text-align:center}
+.nav-item span{display:block;font-size:19px;margin-bottom:5px}
+.nav-item.active{color:var(--gold-light)}
+.message{display:none;margin-top:13px;border:1px solid var(--line);padding:12px;border-radius:10px;color:var(--gold-light);font:12px Arial}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <span>✦ PRIVATE GAMING CLUB</span>
+    <span class="status">SEASON I</span>
+  </div>
+
+  <header class="hero">
+    <div class="crest">♛</div>
+    <h1>ВАВИЛОНИУМ</h1>
+    <div class="subtitle">THE IMPERIAL GAMING CLUB</div>
+    <div class="motto">«Фортуна благоволит достойным»</div>
+  </header>
+
+  <section class="balance">
+    <div class="eyebrow">Ваш имперский баланс</div>
+    <div class="amount" id="balance">10 000</div>
+    <div class="currency">BABYLON COINS · BC</div>
+    <div class="buttons">
+      <button class="btn primary" onclick="claimBonus()">Получить бонус</button>
+      <button class="btn" onclick="showMessage('Ваш профиль будет подключён на следующем этапе.')">Мой профиль</button>
+    </div>
+    <div class="bonus-info">Ежедневное вознаграждение: +500 BC</div>
+    <div class="message" id="message"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Игровые залы</h2>
+      <span class="count">7 ЗАЛОВ</span>
+    </div>
+    <div class="games">
+      <div class="game" onclick="showMessage('Зал рулетки скоро откроется.')"><div class="symbol">🎡</div><div class="game-name">Рулетка</div><div class="game-description">Колесо судьбы</div></div>
+      <div class="game" onclick="showMessage('Зал слотов скоро откроется.')"><div class="symbol">🎰</div><div class="game-name">Слоты</div><div class="game-description">Испытай удачу</div></div>
+      <div class="game" onclick="showMessage('Зал блэкджека скоро откроется.')"><div class="symbol">♠</div><div class="game-name">Блэкджек</div><div class="game-description">Игра разума</div></div>
+      <div class="game" onclick="showMessage('Покер скоро откроется.')"><div class="symbol">♦</div><div class="game-name">Покер</div><div class="game-description">Стратегия и выдержка</div></div>
+      <div class="game" onclick="showMessage('Кости скоро откроются.')"><div class="symbol">🎲</div><div class="game-name">Кости</div><div class="game-description">Бросок фортуны</div></div>
+      <div class="game" onclick="showMessage('Баккара скоро откроется.')"><div class="symbol">🃏</div><div class="game-name">Баккара</div><div class="game-description">Классический зал</div></div>
+      <div class="game" onclick="showMessage('Колесо фортуны скоро откроется.')"><div class="symbol">☸</div><div class="game-name">Колесо фортуны</div><div class="game-description">Поворот судьбы</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>Имперская иерархия</h2><span class="count">VIP CLUB</span></div>
+    <div class="vip">
+      <div>
+        <div class="eyebrow">Ваш текущий статус</div>
+        <div class="vip-name">Гость</div>
+        <div class="vip-note">Путь к имперскому величию начинается здесь</div>
+      </div>
+      <div class="vip-icon">♛</div>
+    </div>
+  </section>
+
+  <p class="notice">BC — бесплатные виртуальные игровые баллы без денежной стоимости. Нет денежных ставок, покупок, вывода средств или материальных призов. Это демонстрационная версия: игровые залы и профиль пока не подключены к серверу.</p>
+</main>
+
+<nav class="nav">
+  <div class="nav-item active"><span>⌂</span>Главная</div>
+  <div class="nav-item" onclick="showMessage('Игровые залы находятся в разработке.')"><span>♧</span>Игры</div>
+  <div class="nav-item" onclick="showMessage('VIP-клуб скоро откроется.')"><span>♛</span>VIP</div>
+  <div class="nav-item" onclick="showMessage('Профиль скоро будет доступен.')"><span>◉</span>Профиль</div>
+</nav>
+
 <script>
-let coins=10000,got=false;const t=document.getElementById('toast');function say(s){t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2300)}
-document.querySelectorAll('.game').forEach(b=>b.onclick=()=>say(b.dataset.game+': игровой зал подключим на следующем этапе.'));
-document.getElementById('claim').onclick=()=>{if(got)return say('Демо-бонус уже получен.');got=true;coins+=500;document.getElementById('amount').textContent=coins.toLocaleString('ru-RU');say('Демо-бонус +500 BC начислен!')};
-document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');let tab=b.dataset.tab;if(tab==='home')scrollTo({top:0,behavior:'smooth'});else if(tab==='games')document.getElementById('games').scrollIntoView({behavior:'smooth'});else if(tab==='bonus')document.getElementById('bonus').scrollIntoView({behavior:'smooth'});else say('Профиль добавим на следующем этапе.')});
-document.getElementById('profile').onclick=()=>say('Личный кабинет появится на следующем этапе.');document.getElementById('menu').onclick=()=>say('Имперское меню добавим на следующем этапе.');
-</script></body></html>
+let bonusClaimed=false;
+function showMessage(text){
+ const box=document.getElementById('message');
+ box.textContent=text;
+ box.style.display='block';
+}
+function claimBonus(){
+ if(bonusClaimed){
+  showMessage('Ежедневный бонус уже получен в этой демонстрации.');
+  return;
+ }
+ bonusClaimed=true;
+ document.getElementById('balance').textContent='10 500';
+ showMessage('Вы получили +500 BC. Демонстрационный бонус!');
+}
+</script>
+</body>
+</html>
